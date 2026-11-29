@@ -157,6 +157,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 595 大的国家（OR）
 - [x] 620 有趣的电影（取模 + ORDER BY）
 - [x] 627 变更性别（UPDATE + CASE）
+- [x] 596 超过 5 名学生的课（GROUP BY + HAVING）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -465,3 +466,40 @@ ORDER BY cnt DESC;
 - 写“转账”事务，演示回滚 → `week3/day15.sql`
 - LeetCode 596 超过 5 名学生的课
 - 周日复盘
+
+
+## 2026-11-29（周日）· Week 3 第 3 天 + 周复盘
+
+### 今天学了
+- 事务 ACID：原子性（全成或全败）、一致性（总额不变）、隔离性（互不干扰）、持久性（提交后落盘）
+- `START TRANSACTION` 开启事务；`COMMIT` 提交；`ROLLBACK` 撤销
+- **MySQL 默认 `autocommit = 1`**，每条语句自动提交，所以做事务实验前必须
+  `SET autocommit = 0;`，否则 `ROLLBACK` 没效果，做完记得改回 1
+- 转账演示：扣钱 + 加钱必须放在同一个事务里，否则会出现"钱扣了但没到账"
+- LeetCode 596：按 `class` 分组 + `HAVING COUNT(student) >= 5`
+
+### 今天完成
+- `week3/day15.sql`：`accounts` 表 + COMMIT 成功版 + ROLLBACK 回滚版
+- `week2/leetcode.sql`：追加 596
+
+### 本周复盘（11.23–11.29）
+- 档位：标准档（约 8 小时）
+- 时间分布：子查询 / EXISTS / UNION-CASE 四天每天约 1.5 小时；
+  **索引和事务投入偏少**，各约 1 小时
+- 交出的东西（全部完成）：
+  - `week2/day09.sql` 子查询 5 条
+  - `week2/day10.sql` EXISTS 5 条
+  - `week2/day11.sql` UNION / CASE 4 条
+  - `week2/day12.sql` Week 2 限时 8 条（7/8）
+  - `week3/day13.sql` 索引基础 + 最左前缀实验
+  - `week3/day14.sql` orders 索引 + EXPLAIN 对比
+  - `week3/day15.sql` 事务
+  - `week3/explain.md` + 两张压缩截图
+  - LeetCode 183 / 196 / 197 / 620 / 627 / 596
+- 下周最重要的一件事：**按期进 Week 4**（12.4 开始 pymysql），
+  索引和事务的欠账在 11.30–12.3 这几天补掉，不拖到 Week 4
+
+### 明天（2026-11-30 周一）
+- 隔离级别：脏读 / 不可重复读 / 幻读，各写一个能复现的实验
+- 存 `week3/day16.sql`
+- LeetCode 584 寻找用户推荐人

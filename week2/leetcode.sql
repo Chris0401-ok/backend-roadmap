@@ -89,4 +89,12 @@ SET sex = CASE
           END;
 
 
+-- LeetCode 596. 超过 5 名学生的课（2026-11-29）
+-- 考点：GROUP BY 分组 + HAVING 过滤聚合；至少 5 名所以用 >=；WHERE 里不能放 COUNT
+SELECT class
+FROM Courses
+GROUP BY class
+HAVING COUNT(student) >= 5;
+
+
 

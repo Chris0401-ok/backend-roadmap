@@ -8,7 +8,7 @@
 
 - [x] **Week 1**（11.13–11.19）：建库建表、CRUD、单表查询、聚合、JOIN 入门
 - [x] **Week 2**（11.20–11.26）：5 表体系、多表 JOIN、子查询、EXISTS、UNION / CASE、外键
-- [ ] Week 3（11.27–12.3）：索引 + 事务（11.27 索引基础已完成）
+- [ ] Week 3（11.27–12.3）：索引 + 事务（索引基础、EXPLAIN 对比、事务已学；隔离级别待补）
 - [ ] Week 4（12.4–12.10）：Python + pymysql
 - [ ] Week 5（12.11–12.17）：整合 + 限时测试
 
@@ -32,7 +32,19 @@ backend-roadmap/
     ├── day11.sql             # UNION / CASE
     ├── day12.sql             # Week 2 限时测试（8 条，7 对）
     ├── er.png                # 5 表 ER 图
-    └── leetcode.sql          # LeetCode SQL 50 题解（175–197）
+    └── leetcode.sql          # LeetCode SQL 50 题解（175–620）
+```
+
+## Week 3 产出
+
+```
+week3/
+├── day13.sql            # 索引基础 + 最左前缀实验
+├── day14.sql            # orders 加索引 + EXPLAIN 前后对比
+├── day15.sql            # 事务：COMMIT / ROLLBACK 转账演示
+├── explain.md           # EXPLAIN 对比报告（截图 + 字段解释 + 结论）
+├── explain_before.png   # 加索引前：type=ALL, key=NULL, rows=1000
+└── explain_after.png    # 加索引后：type=ref, key=idx_user_id, rows=333
 ```
 
 ## 数据库
@@ -65,6 +77,10 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 183 | 从不订购的客户 | LEFT JOIN + IS NULL |
 | 196 | 删除重复的电子邮箱 | DELETE + JOIN |
 | 197 | 上升的温度 | 自连接 + DATEDIFF |
+| 595 | 大的国家 | OR 两个条件 |
+| 620 | 有趣的电影 | 取模 + ORDER BY |
+| 627 | 变更性别 | UPDATE + CASE |
+| 596 | 超过 5 名学生的课 | GROUP BY + HAVING |
 
 ## 学到的东西
 
