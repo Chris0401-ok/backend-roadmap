@@ -42,6 +42,7 @@ week3/
 ├── day13.sql            # 索引基础 + 最左前缀实验
 ├── day14.sql            # orders 加索引 + EXPLAIN 前后对比
 ├── day15.sql            # 事务：COMMIT / ROLLBACK 转账演示
+├── day16.sql            # 隔离级别：脏读 / 不可重复读 / 幻读 实验
 ├── explain.md           # EXPLAIN 对比报告（截图 + 字段解释 + 结论）
 ├── explain_before.png   # 加索引前：type=ALL, key=NULL, rows=1000
 └── explain_after.png    # 加索引后：type=ref, key=idx_user_id, rows=333
@@ -81,6 +82,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 620 | 有趣的电影 | 取模 + ORDER BY |
 | 627 | 变更性别 | UPDATE + CASE |
 | 596 | 超过 5 名学生的课 | GROUP BY + HAVING |
+| 584 | 寻找用户推荐人 | NULL 参与比较 |
 
 ## 学到的东西
 

@@ -97,4 +97,13 @@ GROUP BY class
 HAVING COUNT(student) >= 5;
 
 
+-- LeetCode 584. 寻找用户推荐人（2026-11-30）
+-- 考点：NULL 参与比较结果是 NULL，不是真；所以 referee_id <> 2 会漏掉 NULL 行
+--       必须显式加 OR referee_id IS NULL
+SELECT name
+FROM Customer
+WHERE referee_id IS NULL
+   OR referee_id <> 2;
+
+
 

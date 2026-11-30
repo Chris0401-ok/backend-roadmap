@@ -158,6 +158,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 620 有趣的电影（取模 + ORDER BY）
 - [x] 627 变更性别（UPDATE + CASE）
 - [x] 596 超过 5 名学生的课（GROUP BY + HAVING）
+- [x] 584 寻找用户推荐人（NULL 处理）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -503,3 +504,44 @@ ORDER BY cnt DESC;
 - 隔离级别：脏读 / 不可重复读 / 幻读，各写一个能复现的实验
 - 存 `week3/day16.sql`
 - LeetCode 584 寻找用户推荐人
+
+
+## 2026-11-30（周一）· Week 3 第 4 天
+
+### 今天学了
+- 查看默认隔离级别：`SELECT @@transaction_isolation;` → `REPEATABLE-READ`
+- 隔离级别用 `SET SESSION TRANSACTION ISOLATION LEVEL xxx;`（SESSION = 当前连接，
+  开两个标签页就有两个独立的会话）
+- **脏读**（READ UNCOMMITTED）：B 读到了 A 还没提交的 9999
+- **不可重复读**（READ COMMITTED）：同一个事务里 A 第一次读 1000，B 改并提交后，
+  A 第二次读变成 1500
+- **幻读**（REPEATABLE READ）：A 事务内两次 `COUNT(*)` 都是 1，
+  B 插入并提交后 A 仍看到 1（InnoDB 用 MVCC 保证快照一致）
+- MySQL InnoDB 的 REPEATABLE READ 靠 **MVCC + Next-Key Lock（间隙锁）** 基本解决幻读，
+  所以真正的幻读很难复现，面试时说清这点即可
+
+### 三种问题 × 四级隔离
+
+| 隔离级别 | 脏读 | 不可重复读 | 幻读 |
+|---|---|---|---|
+| READ UNCOMMITTED | 会 | 会 | 会 |
+| READ COMMITTED | 不会 | 会 | 会 |
+| REPEATABLE READ | 不会 | 不会 | 基本不会 |
+| SERIALIZABLE | 不会 | 不会 | 不会 |
+
+### 今天完成（三个实验都跑通，结果与预期一致）
+- 脏读：B 读到 **9999.00**（A 未提交）
+- 不可重复读：A 两次读到 **1000.00 → 1500.00**
+- 幻读：A 两次 `COUNT(*)` 都是 **1**，`COMMIT` 后变成 **2**
+- `week3/day16.sql`：三个实验完整脚本
+- `week2/leetcode.sql`：追加 584
+
+### 踩的坑
+- 隔离级别是**会话级**的，只用同一个标签页做不出隔离效果，必须两个标签页
+- `SET SESSION ...` 只影响当前连接，重连就回到默认值
+- 幻读在 RR 下不易复现，不能因此认为“幻读不存在”，要理解是间隙锁挡住了
+
+### 明天（2026-12-1 周二）
+- 索引补强：复合索引、覆盖索引、更多 `EXPLAIN` 场景对比
+- 存 `week3/day17.sql`
+- LeetCode 586 订单最多的客户
