@@ -159,6 +159,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 627 变更性别（UPDATE + CASE）
 - [x] 596 超过 5 名学生的课（GROUP BY + HAVING）
 - [x] 584 寻找用户推荐人（NULL 处理）
+- [x] 586 订单最多的客户（GROUP BY + ORDER BY COUNT）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -545,3 +546,42 @@ ORDER BY cnt DESC;
 - 索引补强：复合索引、覆盖索引、更多 `EXPLAIN` 场景对比
 - 存 `week3/day17.sql`
 - LeetCode 586 订单最多的客户
+
+
+## 2026-12-01（周二）· Week 3 第 5 天
+
+### 今天学了
+- **覆盖索引**：`EXPLAIN` 的 `Extra` 里出现 `Using index`，
+  说明查的字段全在索引里，**不用回表**读整行
+- **回表**：`SELECT *` 时索引里只有 `user_id`，还要拿主键回主键索引读整行，
+  所以 `Extra` 里没有 `Using index`
+- **复合索引的覆盖范围**：建 `(user_id, status)` 后，
+  查 `user_id, status` 能覆盖；多查一列 `amount` 就覆盖不了，要回表
+- **`ORDER BY` 和索引**：按索引列排序（`ORDER BY user_id`）能用上索引的有序性；
+  按非索引列排序（`ORDER BY amount`）会出现 `Using filesort`
+  （不是用磁盘，是“额外排了一次序”，数据量大时很慢）
+- **选择性** = 不同值数 / 总行数：
+  - `user_id`：3 / 1000 = 0.003（低），查一个值命中 1/3 的行
+  - `id`：1000 / 1000 = 1（最高），主键查一行
+  → 索引要建在**选择性高**的列上（id、email、phone），
+    不要建在只有几个值的列上（status、gender）
+  - 例外：数据严重倾斜时（99% 是 paid），查少数值（cancelled）索引依然有效
+
+### 今天完成（5 组 EXPLAIN 都跑通，结果与预期一致）
+- `week3/day17.sql`：
+  1. 覆盖索引 `SELECT user_id` → `Using index`
+  2. `SELECT *` → 无 `Using index`（回表）
+  3. 复合索引 `(user_id, status)`：查两列可覆盖，多查 `amount` 不可覆盖
+  4. `ORDER BY user_id` 用索引有序性；`ORDER BY amount` → `Using filesort`
+  5. 选择性对比：`user_id` 3 个值 vs `id` 1000 个值
+- `week2/leetcode.sql`：追加 586
+
+### 踩的坑
+- `Using filesort` 名字有误导性，不是写磁盘文件，是额外排序
+- 覆盖索引能不能成立，取决于 **SELECT 的列**，不是 WHERE 的列
+- 低选择性列建索引不是“完全没用”，是“大部分查询没用”
+
+### 明天（2026-12-2 周三）
+- 事务综合：把转账 + 隔离级别整理成 `week3/transaction.sql`
+- 补 ACID 与隔离级别的对应关系，能口头讲清
+- LeetCode 607 销售员

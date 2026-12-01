@@ -106,4 +106,14 @@ WHERE referee_id IS NULL
    OR referee_id <> 2;
 
 
+-- LeetCode 586. 订单最多的客户（2026-12-01）
+-- 考点：GROUP BY 分组 + ORDER BY COUNT(*) DESC + LIMIT 1
+-- 进阶：若有并列第一，LIMIT 1 会漏；官方数据保证唯一，所以够用
+SELECT customer_number
+FROM Orders
+GROUP BY customer_number
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+
+
 
