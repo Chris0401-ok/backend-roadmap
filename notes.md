@@ -160,6 +160,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 596 超过 5 名学生的课（GROUP BY + HAVING）
 - [x] 584 寻找用户推荐人（NULL 处理）
 - [x] 586 订单最多的客户（GROUP BY + ORDER BY COUNT）
+- [x] 607 销售员（NOT IN / NOT EXISTS）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -585,3 +586,46 @@ ORDER BY cnt DESC;
 - 事务综合：把转账 + 隔离级别整理成 `week3/transaction.sql`
 - 补 ACID 与隔离级别的对应关系，能口头讲清
 - LeetCode 607 销售员
+
+
+## 2026-12-02（周三）· Week 3 第 6 天
+
+### 今天完成
+- `week3/day18.sql`：事务交付物，5 段齐全
+  1. 建表 + 初始数据（张三 1000、李四 1000，总额 2000）
+  2. 转账成功：`COMMIT` 后张三 800、李四 1200
+  3. 回滚：事务内扣 500 看到 300，`ROLLBACK` 后回到 800
+  4. 余额不足：扣 5000 后事务内是 -4200，`ROLLBACK` 后仍 800
+  5. 收尾：`SET autocommit = 1` 改回自动提交
+- `week2/leetcode.sql`：追加 607
+
+### 面试口头讲解（练到能一口气说完）
+
+```text
+1. 事务是一组要么全成功、要么全失败的操作。
+2. 四个特性 ACID：
+   A 原子性——扣钱和加钱必须一起成功；
+   C 一致性——转账前后总额不变，2000 还是 2000；
+   I 隔离性——并发时别人看不到你事务中间的状态；
+   D 持久性——COMMIT 之后断电也不丢。
+3. 例子：转账时如果不放在同一个事务里，
+   可能出现“钱扣了但对方没收到”。
+4. 隔离级别解决并发问题：
+   READ UNCOMMITTED 会脏读；
+   READ COMMITTED 解决脏读，但仍有不可重复读；
+   REPEATABLE READ 是 MySQL 默认，解决不可重复读，
+   并用 MVCC + 间隙锁基本解决幻读；
+   SERIALIZABLE 全解决但最慢。
+```
+
+### 踩的坑
+- 全选一次跑完，只看得到最后一个 `SELECT` 的结果，中间余额变化看不到；
+  必须分段执行
+- 中途报错会让 `autocommit` 停在 0，跑完要 `SELECT @@autocommit;` 确认是 1
+- `NOT IN` 子查询遇到 NULL 会返回空，`NOT EXISTS` 不受影响
+
+### 明天（2026-12-3 周四）
+- Week 3 限时测试：5 条查询 + 解释 3 个概念
+- 存 `week3/day19.sql`
+- Week 3 结束检查 + 提交
+- LeetCode 610 判断三角形

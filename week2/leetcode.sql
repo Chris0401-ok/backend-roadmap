@@ -116,4 +116,27 @@ ORDER BY COUNT(*) DESC
 LIMIT 1;
 
 
+-- LeetCode 607. 销售员（2026-12-02）
+-- 考点：先找出“和 RED 做过生意的人”，再整体排除；
+--       不能用 WHERE c.name <> 'RED'（会漏掉“既和 RED 也和别人做生意”的人）
+SELECT s.name
+FROM SalesPerson s
+WHERE s.sales_id NOT IN (
+    SELECT o.sales_id
+    FROM Orders o
+    JOIN Company c ON o.com_id = c.com_id
+    WHERE c.name = 'RED'
+);
+
+-- 更安全的等价写法（NOT IN 遇 NULL 会返回空，NOT EXISTS 不受影响）：
+-- SELECT s.name
+-- FROM SalesPerson s
+-- WHERE NOT EXISTS (
+--     SELECT 1
+--     FROM Orders o
+--     JOIN Company c ON o.com_id = c.com_id
+--     WHERE o.sales_id = s.sales_id AND c.name = 'RED'
+-- );
+
+
 

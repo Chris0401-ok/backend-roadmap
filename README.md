@@ -44,6 +44,7 @@ week3/
 ├── day15.sql            # 事务：COMMIT / ROLLBACK 转账演示
 ├── day16.sql            # 隔离级别：脏读 / 不可重复读 / 幻读 实验
 ├── day17.sql            # 覆盖索引 / 回表 / filesort / 选择性
+├── day18.sql            # 事务交付物：建表 + COMMIT + ROLLBACK + 余额不足
 ├── explain.md           # EXPLAIN 对比报告（截图 + 字段解释 + 结论）
 ├── explain_before.png   # 加索引前：type=ALL, key=NULL, rows=1000
 └── explain_after.png    # 加索引后：type=ref, key=idx_user_id, rows=333
@@ -85,6 +86,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 596 | 超过 5 名学生的课 | GROUP BY + HAVING |
 | 584 | 寻找用户推荐人 | NULL 参与比较 |
 | 586 | 订单最多的客户 | GROUP BY + ORDER BY COUNT |
+| 607 | 销售员 | NOT IN / NOT EXISTS |
 
 ## 学到的东西
 
