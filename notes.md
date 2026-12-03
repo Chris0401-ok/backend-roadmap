@@ -161,6 +161,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 584 寻找用户推荐人（NULL 处理）
 - [x] 586 订单最多的客户（GROUP BY + ORDER BY COUNT）
 - [x] 607 销售员（NOT IN / NOT EXISTS）
+- [x] 610 判断三角形（CASE + 三条件 AND）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -629,3 +630,64 @@ ORDER BY cnt DESC;
 - 存 `week3/day19.sql`
 - Week 3 结束检查 + 提交
 - LeetCode 610 判断三角形
+
+
+## 2026-12-03（周四）· Week 3 结业测试
+
+### 限时测试结果：4/5
+| 题 | 内容 | 结果 |
+|---|---|---|
+| 1 | 建索引 + EXPLAIN | ✅ |
+| 2 | 三条索引失效判断 | ✅ |
+| 3 | 转账事务 | ✅ |
+| 4 | 每用户订单数 + 总额 | ✅ |
+| 5 | 没有订单的用户（两种写法） | ❌ 当时只写出 LEFT JOIN 一种 |
+
+**第 5 题的两种写法（必须都能默写）**：
+
+```sql
+-- 写法 A：LEFT JOIN
+SELECT u.name
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+WHERE o.id IS NULL;
+
+-- 写法 B：NOT EXISTS
+SELECT u.name
+FROM users u
+WHERE NOT EXISTS (
+    SELECT 1 FROM orders o WHERE o.user_id = u.id
+);
+```
+
+两种结果一样；区别是 A 用“右表没匹配”判断，B 用“子查询没返回行”判断。
+`NOT EXISTS` 不受 `NULL` 影响，数据有 `NULL` 时更安全。
+
+### 三个概念的口头解释
+1. **索引失效**：最左前缀缺失、索引列上做运算/函数、左模糊 `LIKE '%x'`、选择性太低；
+   小表全表扫是成本判断，不算失效。
+2. **事务 / ACID**：一组要么全成要么全败的操作；原子性、一致性、隔离性、持久性；
+   例子是转账扣钱加钱必须同事务。
+3. **隔离级别**：RU 会脏读；RC 解决脏读但有不可重复读；RR（MySQL 默认）解决不可重复读，
+   用 MVCC + 间隙锁基本解决幻读；SERIALIZABLE 全解决但最慢。
+
+### 今天完成
+- `week3/day19.sql`：限时 5 条（含第 5 题的两种写法）
+- `week2/leetcode.sql`：追加 610
+
+### 踩的坑
+- 第 5 题卡在“只会一种写法”：说明 `NOT EXISTS` 还没形成条件反射
+  以后看到“没有/从未”要立刻想到 **LEFT JOIN + IS NULL** 和 **NOT EXISTS** 两种
+- 第 1 题要能说清“小表可能仍走全表扫”，别把“没走索引”一律当写错
+
+### Week 3 结束检查
+- [x] day13–day19 齐全
+- [x] explain.md + 两张截图
+- [x] LeetCode 到 610
+- [x] 三个概念能口头讲
+- [ ] README 标记 Week 3 完成
+
+### 明天（2026-12-4 周五）
+- **Week 4 开始**：pymysql 连接 MySQL
+- 跑通“查全部学生”，存 `week4/day20.py`
+- LeetCode 1141（简单题热身）

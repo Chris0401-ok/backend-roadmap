@@ -139,4 +139,14 @@ WHERE s.sales_id NOT IN (
 -- );
 
 
+-- LeetCode 610. 判断三角形（2026-12-03）
+-- 考点：三角形条件是“任意两边之和大于第三边”，三个条件缺一不可，用 AND 串在一个 WHEN 里
+SELECT x, y, z,
+       CASE
+           WHEN x + y > z AND x + z > y AND y + z > x THEN 'Yes'
+           ELSE 'No'
+       END AS triangle
+FROM Triangle;
+
+
 

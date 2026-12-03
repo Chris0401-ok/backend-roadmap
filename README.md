@@ -8,7 +8,7 @@
 
 - [x] **Week 1**（11.13–11.19）：建库建表、CRUD、单表查询、聚合、JOIN 入门
 - [x] **Week 2**（11.20–11.26）：5 表体系、多表 JOIN、子查询、EXISTS、UNION / CASE、外键
-- [ ] Week 3（11.27–12.3）：索引 + 事务（索引基础、EXPLAIN 对比、事务已学；隔离级别待补）
+- [x] **Week 3**（11.27–12.3）：索引（最左前缀 / 覆盖索引 / 选择性）、事务（ACID / 隔离级别 / 回滚）
 - [ ] Week 4（12.4–12.10）：Python + pymysql
 - [ ] Week 5（12.11–12.17）：整合 + 限时测试
 
@@ -45,6 +45,7 @@ week3/
 ├── day16.sql            # 隔离级别：脏读 / 不可重复读 / 幻读 实验
 ├── day17.sql            # 覆盖索引 / 回表 / filesort / 选择性
 ├── day18.sql            # 事务交付物：建表 + COMMIT + ROLLBACK + 余额不足
+├── day19.sql            # Week 3 结业测试（5 条，4 对）
 ├── explain.md           # EXPLAIN 对比报告（截图 + 字段解释 + 结论）
 ├── explain_before.png   # 加索引前：type=ALL, key=NULL, rows=1000
 └── explain_after.png    # 加索引后：type=ref, key=idx_user_id, rows=333
@@ -87,6 +88,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 584 | 寻找用户推荐人 | NULL 参与比较 |
 | 586 | 订单最多的客户 | GROUP BY + ORDER BY COUNT |
 | 607 | 销售员 | NOT IN / NOT EXISTS |
+| 610 | 判断三角形 | CASE + 三条件 AND |
 
 ## 学到的东西
 
