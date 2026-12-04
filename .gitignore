@@ -5,3 +5,10 @@ __pycache__/
 venv/
 *.log
 .DS_Store
+
+# PyCharm / IDE
+.idea/
+*.iml
+
+# 虚拟环境
+env/

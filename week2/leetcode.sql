@@ -149,4 +149,13 @@ SELECT x, y, z,
 FROM Triangle;
 
 
+-- LeetCode 1148. 文章浏览 I（2026-12-04）
+-- 考点：author_id = viewer_id 表示“自己看了自己的文章”；DISTINCT 去重（同一作者可能看多篇）；
+--       输出列名必须是 id，所以要 AS id
+SELECT DISTINCT author_id AS id
+FROM Views
+WHERE author_id = viewer_id
+ORDER BY id;
+
+
 

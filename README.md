@@ -9,7 +9,7 @@
 - [x] **Week 1**（11.13–11.19）：建库建表、CRUD、单表查询、聚合、JOIN 入门
 - [x] **Week 2**（11.20–11.26）：5 表体系、多表 JOIN、子查询、EXISTS、UNION / CASE、外键
 - [x] **Week 3**（11.27–12.3）：索引（最左前缀 / 覆盖索引 / 选择性）、事务（ACID / 隔离级别 / 回滚）
-- [ ] Week 4（12.4–12.10）：Python + pymysql
+- [ ] Week 4（12.4–12.10）：Python + pymysql（12.4 连接查询已跑通）
 - [ ] Week 5（12.11–12.17）：整合 + 限时测试
 
 ## 目录结构
@@ -51,6 +51,20 @@ week3/
 └── explain_after.png    # 加索引后：type=ref, key=idx_user_id, rows=333
 ```
 
+## Week 4 产出
+
+```
+week4/
+└── day20.py             # pymysql 连接 MySQL，查全部学生
+```
+
+运行方式：
+
+```powershell
+$env:MYSQL_PASSWORD="你的密码"
+python week4/day20.py
+```
+
 ## 数据库
 
 库名 `study_db`，5 张表：
@@ -89,6 +103,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 586 | 订单最多的客户 | GROUP BY + ORDER BY COUNT |
 | 607 | 销售员 | NOT IN / NOT EXISTS |
 | 610 | 判断三角形 | CASE + 三条件 AND |
+| 1148 | 文章浏览 I | DISTINCT + 列别名 |
 
 ## 学到的东西
 

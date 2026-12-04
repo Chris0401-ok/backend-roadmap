@@ -162,6 +162,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 586 订单最多的客户（GROUP BY + ORDER BY COUNT）
 - [x] 607 销售员（NOT IN / NOT EXISTS）
 - [x] 610 判断三角形（CASE + 三条件 AND）
+- [x] 1148 文章浏览 I（DISTINCT + 列别名）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -691,3 +692,42 @@ WHERE NOT EXISTS (
 - **Week 4 开始**：pymysql 连接 MySQL
 - 跑通“查全部学生”，存 `week4/day20.py`
 - LeetCode 1141（简单题热身）
+
+
+## 2026-12-04（周五）· Week 4 第 1 天
+
+### 今天完成
+- `week4/students` 表：5 条学生数据（姓名/年龄/专业/成绩）
+- `week4/day20.py`：pymysql 连接 MySQL，查全部学生并格式化打印
+- 运行成功：共 5 条记录，5 行全部正确
+- `week2/leetcode.sql`：追加 1148
+
+### 环境踩坑记录（今天花了不少时间）
+1. **确认 pymysql 是否已装**：先 `python -c "import pymysql"`，
+   不要直接装，避免装到另一个 Python 环境
+2. **`pymysql.__version__` 显示 2.2.8 是正常的**：
+   这是作者为兼容 Django（假装自己是 mysqlclient 2.2.8）故意写的，
+   真版本看 `pip show pymysql`（1.2.4）或 `pymysql.VERSION_STRING`
+3. **PyCharm 解释器**：必须选 `D:\Python\python.exe`
+   （Settings → Project → Python Interpreter → Add → System Interpreter）
+4. **状态栏的 "Python 3.10" 是语言级别，不是解释器**：
+   解释器看 Run 窗口第一行 `D:\Python\python.exe ...`
+5. **`1045 Access denied ... (using password: NO)`**：
+   `using password: NO` 说明代码收到的是空密码，不是密码错——
+   是 Run Configuration 里的 `MYSQL_PASSWORD` 没设上
+6. **环境变量格式**：`PYTHONUNBUFFERED=1;MYSQL_PASSWORD=密码`（分号分隔、等号无空格、不加引号）
+7. **`.idea` 被误放到 `week4/`**：因为是在子目录新建了 PyCharm 项目；
+   已在 `.gitignore` 加 `.idea/`，以后只用 `File → Open` 打开 `backend-roadmap`
+
+### 代码要点（day20.py）
+- 密码从环境变量读，不写死在代码里（不安全）
+- `DictCursor` 返回字典，按列名取值
+- `with conn.cursor(...) as cursor` 自动关 cursor
+- `finally: conn.close()` 保证连接关闭
+- `DECIMAL` 字段返回 `Decimal` 对象，打印是 `85.50`
+
+### 明天（2026-12-5 周六）
+- pymysql 增删改查：`INSERT` / `UPDATE` / `DELETE`，注意 `conn.commit()`
+- 参数化查询 `%s` 防注入
+- 存 `week4/day21.py`
+- LeetCode 1173（简单题）
