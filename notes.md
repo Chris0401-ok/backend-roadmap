@@ -163,6 +163,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 607 销售员（NOT IN / NOT EXISTS）
 - [x] 610 判断三角形（CASE + 三条件 AND）
 - [x] 1148 文章浏览 I（DISTINCT + 列别名）
+- [x] 1173 即时食物配送 I（IF 计数 + ROUND）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -731,3 +732,62 @@ WHERE NOT EXISTS (
 - 参数化查询 `%s` 防注入
 - 存 `week4/day21.py`
 - LeetCode 1173（简单题）
+
+
+## 2026-12-05（周六）· Week 4 第 2 天
+
+### 今天学了
+- `pymysql` 三种写操作：`INSERT` / `UPDATE` / `DELETE`，都要 `conn.commit()`
+- **`affected = cursor.execute(...)` 返回的是“值真正改变的行数”**：
+  把成绩改成和原来一样的值 → 返回 0，这不是没找到，是“没有变化”
+- 想知道“匹配到几行”，要连接时加 `client_flag=pymysql.constants.CLIENT.FOUND_ROWS`，
+  日常不需要
+- **插入后要拿 `cursor.lastrowid`**，不要在主流程里写死 id
+- 参数化查询：`sql = "... WHERE name = %s"` + `cursor.execute(sql, (name,))`
+  - 单参数元组**必须有逗号** `(name,)`，否则会被当成可迭代对象拆开
+  - 拼接字符串会被 SQL 注入，参数化不会（`%s` 的值会被转义）
+- 连接用 `get_conn()` 封装，避免到处复制连接参数
+
+### 今天完成
+- `week4/day21.py`：连接封装 + 插入 + 修改 + 删除 + 查询验证
+- 运行结果：
+  - 插入成功，新 id = 7
+  - 修改 id=6 → `更新 0 行`（因为值本来就是 95.50，没变化）
+  - 删除 id=6 → `删除 1 行`
+  - 最终剩 6 条（新插入的 id=7 保留，后续手动清理）
+- `week2/leetcode.sql`：追加 1173
+
+### 踩的坑
+- **主流程写死 id**：`update_score(6, ...)` / `delete_student(6)` 操作的是旧数据，
+  新插入的 id=7 没被处理。正确做法：`new_id = insert_student(...)` 用返回值
+- `更新 0 行` 一开始容易误判为“没找到记录”，实际是“值没变化”
+- **`return new_id` 前必须先赋值**：`new_id = cursor.lastrowid` 写在 `return` 前面，
+  否则报 `NameError: name 'new_id' is not defined`
+- **`cursor.lastrowid` 只在 `INSERT` 后有值**，`UPDATE`/`DELETE` 之后是 0，
+  判断影响行数要用 `cursor.execute()` 的返回值 `affected`
+- 脚本在 `__main__` 里写死插入，**每运行一次就多一条数据**（不幂等）；
+  改法是“自己插的自己删”，或用菜单让用户触发
+- 演示数据残留：测试完记得 `DELETE FROM students WHERE name = '周八';` 保持干净
+
+### 最终代码结构（week4/day21.py）
+```text
+get_conn()          连接封装
+insert_student()    INSERT → return new_id
+update_score()      UPDATE → return affected
+delete_student()    DELETE → return affected
+list_students()     查询验证
+__main__            插入 → 修改 → 删除，结束时数据回到 5 条
+```
+
+### 最终运行结果
+- 插入：新 id 有值
+- 修改：更新 1 行
+- 删除：删除 1 行
+- 结束：回到 5 条
+
+### 明天（2026-12-6 周日）
+- 把 day20 + day21 整理成 `week4/student_manage.py`：
+  带菜单（1 查全部 / 2 添加 / 3 修改 / 4 删除 / 0 退出）
+- 存 `week4/day22.py` 或直接整理为项目文件
+- 周日复盘
+- LeetCode 1731（简单题）

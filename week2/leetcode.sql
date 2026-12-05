@@ -158,4 +158,14 @@ WHERE author_id = viewer_id
 ORDER BY id;
 
 
+-- LeetCode 1173. 即时食物配送 I（2026-12-05）
+-- 考点：IF(条件,1,0) 做条件计数，SUM/COUNT 算比例，*100 转百分比，ROUND 保留两位
+SELECT ROUND(
+           SUM(IF(order_date = customer_pref_delivery_date, 1, 0))
+           / COUNT(*) * 100,
+           2
+       ) AS immediate_percentage
+FROM Delivery;
+
+
 

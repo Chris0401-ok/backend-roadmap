@@ -55,7 +55,8 @@ week3/
 
 ```
 week4/
-└── day20.py             # pymysql 连接 MySQL，查全部学生
+├── day20.py             # pymysql 连接 MySQL，查全部学生
+└── day21.py             # pymysql 增删改 + 参数化查询
 ```
 
 运行方式：
@@ -104,6 +105,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 607 | 销售员 | NOT IN / NOT EXISTS |
 | 610 | 判断三角形 | CASE + 三条件 AND |
 | 1148 | 文章浏览 I | DISTINCT + 列别名 |
+| 1173 | 即时食物配送 I | IF 计数 + ROUND |
 
 ## 学到的东西
 
