@@ -164,6 +164,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 610 判断三角形（CASE + 三条件 AND）
 - [x] 1148 文章浏览 I（DISTINCT + 列别名）
 - [x] 1173 即时食物配送 I（IF 计数 + ROUND）
+- [x] 1729 求关注者的数量（GROUP BY + COUNT）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -791,3 +792,46 @@ __main__            插入 → 修改 → 删除，结束时数据回到 5 条
 - 存 `week4/day22.py` 或直接整理为项目文件
 - 周日复盘
 - LeetCode 1731（简单题）
+
+
+## 2026-12-06（周日）· Week 4 第 3 天 + 周复盘
+
+### 今天完成
+- `week4/student_manage.py`：带菜单的学生管理系统
+  - 1 查全部（表头对齐，空表有提示）
+  - 2 添加（姓名非空、年龄 1–120、成绩 0–100 校验）
+  - 3 修改（先 SELECT 确认存在，可只改成绩或只改专业）
+  - 4 删除（二次确认 y/N）
+  - 0 退出
+- 输入校验全部测过：非法选项、空姓名、`abc`、年龄 200、成绩 150、不存在的 id → 都不崩
+- `week2/leetcode.sql`：追加 1729
+
+### 今天学了
+- **菜单程序的结构**：`menu` 字符串 + `actions` 字典分发 + `while True`
+  用字典比一长串 `if/elif` 好维护，加功能只改字典
+- **输入校验的意义**：所有外部输入都当不可信，
+  非法输入返回 `None`，主流程判断 `None` 就中止，不往数据库写
+- **修改前先 SELECT**：避免“改了 0 行还以为成功”
+- **删除要二次确认**：防误删，真实系统都这么做
+- **`AUTO_INCREMENT` 只增不减**：删掉的号不复用，所以新插入是 21 而不是 6；
+  跳号是正常的，不能把 id 当“第几个”用，要序号用 `ROW_NUMBER()`
+
+### 本周复盘（11.30–12.6）
+- 档位：标准档（约 8 小时）
+- 产出（全部完成）：
+  - `week3/day16.sql` 隔离级别实验（脏读 / 不可重复读 / 幻读）
+  - `week3/day17.sql` 覆盖索引 / 回表 / filesort / 选择性
+  - `week3/day18.sql` 事务交付物
+  - `week3/day19.sql` Week 3 结业测试（4/5）
+  - `week4/day20.py` pymysql 连接查询
+  - `week4/day21.py` pymysql 增删改 + 参数化
+  - `week4/student_manage.py` 菜单系统
+  - LeetCode 584 / 586 / 607 / 610 / 1148 / 1173 / 1729
+- 卡点：都是环境和手误，已解决（PyCharm 环境变量的password、`return new_id` 未赋值、AUTO_INCREMENT 跳号）
+- 下周最重要的一件事：**把这个项目整理成能展示的作品**
+  （README 写清怎么跑、requirements.txt、目录结构、截图）
+
+### 明天（2026-12-7 周一）
+- 项目整理 1/3：`week4/requirements.txt`、README 补运行说明
+- 检查 `.gitignore` 里 `.idea/`、`__pycache__/` 都生效
+- LeetCode 1517（简单题）

@@ -168,4 +168,13 @@ SELECT ROUND(
 FROM Delivery;
 
 
+-- LeetCode 1729. 求关注者的数量（2026-12-06）
+-- 考点：GROUP BY user_id + COUNT(follower_id)；COUNT(字段) 比 COUNT(*) 更稳（忽略 NULL）
+SELECT user_id,
+       COUNT(follower_id) AS followers_count
+FROM Followers
+GROUP BY user_id
+ORDER BY user_id;
+
+
 

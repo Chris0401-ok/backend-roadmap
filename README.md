@@ -9,7 +9,7 @@
 - [x] **Week 1**（11.13–11.19）：建库建表、CRUD、单表查询、聚合、JOIN 入门
 - [x] **Week 2**（11.20–11.26）：5 表体系、多表 JOIN、子查询、EXISTS、UNION / CASE、外键
 - [x] **Week 3**（11.27–12.3）：索引（最左前缀 / 覆盖索引 / 选择性）、事务（ACID / 隔离级别 / 回滚）
-- [ ] Week 4（12.4–12.10）：Python + pymysql（12.4 连接查询已跑通）
+- [ ] Week 4（12.4–12.10）：Python + pymysql（连接查询、增删改、菜单系统已完成）
 - [ ] Week 5（12.11–12.17）：整合 + 限时测试
 
 ## 目录结构
@@ -56,7 +56,8 @@ week3/
 ```
 week4/
 ├── day20.py             # pymysql 连接 MySQL，查全部学生
-└── day21.py             # pymysql 增删改 + 参数化查询
+├── day21.py             # pymysql 增删改 + 参数化查询
+└── student_manage.py    # 学生管理系统（菜单：查/增/改/删）
 ```
 
 运行方式：
@@ -106,6 +107,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 610 | 判断三角形 | CASE + 三条件 AND |
 | 1148 | 文章浏览 I | DISTINCT + 列别名 |
 | 1173 | 即时食物配送 I | IF 计数 + ROUND |
+| 1729 | 求关注者的数量 | GROUP BY + COUNT |
 
 ## 学到的东西
 
