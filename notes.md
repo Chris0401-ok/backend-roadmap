@@ -165,6 +165,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 1148 文章浏览 I（DISTINCT + 列别名）
 - [x] 1173 即时食物配送 I（IF 计数 + ROUND）
 - [x] 1729 求关注者的数量（GROUP BY + COUNT）
+- [x] 1517 查找拥有有效邮箱的用户（REGEXP）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -835,3 +836,37 @@ __main__            插入 → 修改 → 删除，结束时数据回到 5 条
 - 项目整理 1/3：`week4/requirements.txt`、README 补运行说明
 - 检查 `.gitignore` 里 `.idea/`、`__pycache__/` 都生效
 - LeetCode 1517（简单题）
+
+
+## 2026-12-07（周一）· Week 4 第 4 天
+
+### 今天完成
+- `week4/requirements.txt`：`pymysql==1.2.4`（锁版本）
+- `week4/README.md`：项目说明 + 技术栈 + 目录 + 建表 SQL + 运行步骤
+  + 7 条设计说明（为什么封装连接、为什么参数化、为什么字典分发…）
+- `week4/screenshot.png`：运行截图（菜单 + 查询结果，65 KB）
+- `.gitignore` 验证通过：`.idea`、`week4/.idea` 都被挡住
+- `week2/leetcode.sql`：追加 1517
+
+### 今天学了
+- **为什么锁版本**：`pymysql==1.2.4` 保证别人装到的一样，
+  不写版本可能装到新版导致 API 变化、跑不起来
+- **README 是作品的门面**：面试官只会花 30 秒看 README，
+  没有"这个项目干什么 / 怎么跑"就直接关掉
+- **README 要能复现**：建表 SQL、依赖、环境变量、启动命令，缺一样别人就跑不起来
+- **`git check-ignore -v`** 验证忽略规则真的生效，
+  而不是只看 `.gitignore` 里写了
+- **REGEXP 正则**：`^[A-Za-z]` 开头字母、`[A-Za-z0-9_.-]*` 中间字符、
+  `@leetcode\\.com$` 结尾；MySQL 字符串里反斜杠写两个--->转义字符转成真实的 .
+
+### 踩的坑
+- 截图只截到 3 行学生（共 5 条），"共 5 条"能看到，够用；
+  以后想更完整就把窗口拉高再截
+- `.idea` 在 `week4/` 里（在子目录建了项目导致），靠 `.gitignore` 兜住了
+
+### 明天（2026-12-8 周二）
+- 项目整理 2/3：代码整理
+  - 删调试代码（`print("读到密码长度")` 之类）
+  - 统一异常处理：数据库错误提示中文
+  - 给每个函数补 docstring
+- LeetCode 1527（简单题）

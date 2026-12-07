@@ -177,4 +177,15 @@ GROUP BY user_id
 ORDER BY user_id;
 
 
+-- LeetCode 1517. 查找拥有有效邮箱的用户（2026-12-07）
+-- 考点：REGEXP 正则
+--   ^[A-Za-z]            必须以字母开头
+--   [A-Za-z0-9_.-]*      后面可跟字母/数字/下划线/点/横线
+--   @leetcode\.com$      必须以 @leetcode.com 结尾（\. 转义成字面点）
+-- MySQL 字符串里反斜杠要写两个：'...\\.com$'
+SELECT user_id, name, mail
+FROM Users
+WHERE mail REGEXP '^[A-Za-z][A-Za-z0-9_.-]*@leetcode\\.com$';
+
+
 

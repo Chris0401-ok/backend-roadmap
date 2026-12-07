@@ -57,8 +57,13 @@ week3/
 week4/
 ├── day20.py             # pymysql 连接 MySQL，查全部学生
 ├── day21.py             # pymysql 增删改 + 参数化查询
-└── student_manage.py    # 学生管理系统（菜单：查/增/改/删）
+├── student_manage.py    # 学生管理系统（菜单：查/增/改/删）
+├── requirements.txt     # 依赖：pymysql==1.2.4
+├── README.md            # 项目说明 + 运行步骤
+└── screenshot.png       # 运行截图
 ```
+
+项目详细说明见 [week4/README.md](week4/README.md)。
 
 运行方式：
 
@@ -108,6 +113,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 1148 | 文章浏览 I | DISTINCT + 列别名 |
 | 1173 | 即时食物配送 I | IF 计数 + ROUND |
 | 1729 | 求关注者的数量 | GROUP BY + COUNT |
+| 1517 | 查找拥有有效邮箱的用户 | REGEXP |
 
 ## 学到的东西
 
