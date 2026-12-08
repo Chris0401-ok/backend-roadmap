@@ -166,6 +166,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 1173 即时食物配送 I（IF 计数 + ROUND）
 - [x] 1729 求关注者的数量（GROUP BY + COUNT）
 - [x] 1517 查找拥有有效邮箱的用户（REGEXP）
+- [x] 1527 患某种疾病的患者（REGEXP 词边界）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -870,3 +871,42 @@ __main__            插入 → 修改 → 删除，结束时数据回到 5 条
   - 统一异常处理：数据库错误提示中文
   - 给每个函数补 docstring
 - LeetCode 1527（简单题）
+
+
+## 2026-12-08（周二）· Week 4 第 5 天
+
+### 今天完成
+- `week4/student_manage.py` 代码整理：
+  - 删掉多余的 `_float_error()`，逻辑内联进 `input_float`
+  - 新增 `friendly_db_error()`：把错误码翻译成中文提示
+    （1045 密码错 / 1049 库不存在 / 1146 表不存在 / 2003 连不上 / 1062 重复）
+  - `main()` 异常捕获三层：`pymysql.Error` → 中文提示；`KeyboardInterrupt` → 回菜单；
+    `Exception` → 未知错误提示
+  - 修改时"什么都没填"给出提示并取消，不再输出"修改完成 0 行"
+  - **9 个函数全部补 docstring**
+  - `py_compile` 语法检查通过
+- `week4/practice.py`：**闭卷默写的 25 行内核**（连接 → 查全部 → 插入 → commit → 关闭）
+  运行成功：打印 5 行 + `新 id: 22`
+- `week2/leetcode.sql`：追加 1527
+
+### 今天学了
+- **异常处理分三层**：可预期的数据库错误转中文、Ctrl+C 优雅退出、未知错误兜底
+- **错误码映射**：`err.args[0]` 拿到错误码，用字典翻译成人话，
+  比直接甩 `(1045, "Access denied...")` 友好得多
+- **docstring 的作用**：别人读代码不用猜，PyCharm 悬停能显示，面试看工程习惯
+- **"看懂" ≠ "会写"**：208 行全抄没用，**裸写 30 行内核**才算掌握
+  （今天默写成功，说明连接/参数化/commit/关闭这四件事真的记住了）
+- **环境变量是分环境的**：PyCharm 运行配置管 PyCharm，PowerShell 的 `$env:` 管那个窗口，
+  `setx` 管整台电脑；代码只负责"读"，不负责"存"
+- **REGEXP 词边界**：`(^| )DIABETES1( |$)` 匹配完整词，
+  `LIKE '%DIABETES1%'` 会把 DIABETES10 也查出来
+
+### 踩的坑
+- `practice.py` 每次运行都会插入一条"测试"数据，记得清理
+  （`DELETE FROM students WHERE name = '测试';`）
+- PEP8 小规范：关键字参数不该有空格，`host="localhost"` 而不是 `host = "localhost"`
+
+### 明天（2026-12-9 周三）
+- 项目整理 3/3：加两个查询功能（按专业查、按成绩排序）
+- 整理 `week4/` 目录，删掉临时文件
+- LeetCode 1667（简单题）

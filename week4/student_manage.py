@@ -1,5 +1,7 @@
 """Week 4 交付物：学生管理小系统（MySQL + pymysql）
+
 菜单：1 查全部  2 添加  3 修改  4 删除  0 退出
+数据库密码从环境变量 MYSQL_PASSWORD 读取，不写死在代码里。
 """
 
 import os
@@ -8,7 +10,9 @@ import pymysql
 password = os.environ.get("MYSQL_PASSWORD", "")
 
 
+# ---------- 连接与错误处理 ----------
 def get_conn():
+    """建立并返回一个 MySQL 连接；连接参数集中在函数内，改配置只改这一处。"""
     return pymysql.connect(
         host="localhost",
         port=3306,
@@ -19,8 +23,22 @@ def get_conn():
     )
 
 
+def friendly_db_error(err):
+    """把 pymysql 的英文报错翻译成可读提示，返回一句中文。"""
+    code = err.args[0] if err.args else None
+    hints = {
+        1045: "用户名或密码错误（检查环境变量 MYSQL_PASSWORD）",
+        1049: "数据库 study_db 不存在（先执行建库建表 SQL）",
+        1146: "表 students 不存在（先执行建表 SQL）",
+        2003: "连不上 MySQL 服务（确认 MySQL 已启动、端口 3306 可用）",
+        1062: "数据重复（违反唯一约束）",
+    }
+    return hints.get(code, f"数据库出错（错误码 {code}）：{err}")
+
+
 # ---------- 1. 查全部 ----------
 def list_students():
+    """查询并打印全部学生，空表时给出提示。"""
     conn = get_conn()
     try:
         with conn.cursor(pymysql.cursors.DictCursor) as cursor:
@@ -42,6 +60,7 @@ def list_students():
 
 # ---------- 2. 添加 ----------
 def add_student():
+    """从键盘读取学生信息并插入数据库；任何一项非法都直接返回，不写数据。"""
     name = input("姓名: ").strip()
     if not name:
         print("姓名不能为空")
@@ -72,11 +91,11 @@ def add_student():
 
 # ---------- 3. 修改 ----------
 def update_student():
+    """按 id 修改学生：先确认记录存在，再只更新用户填写了的字段。"""
     student_id = input_int("要修改的学生 id: ", 1)
     if student_id is None:
         return
 
-    # 先查出来，确认存在
     conn = get_conn()
     try:
         with conn.cursor(pymysql.cursors.DictCursor) as cursor:
@@ -92,6 +111,10 @@ def update_student():
         new_score = input_float("新成绩（回车跳过）: ", 0, 100, allow_empty=True)
         new_major = input("新专业（回车跳过）: ").strip()
 
+        if new_score is None and not new_major:
+            print("没有填写任何要修改的内容，已取消")
+            return
+
         with conn.cursor() as cursor:
             if new_score is not None:
                 cursor.execute("UPDATE students SET score = %s WHERE id = %s", (new_score, student_id))
@@ -106,6 +129,7 @@ def update_student():
 
 # ---------- 4. 删除 ----------
 def delete_student():
+    """按 id 删除学生，需要用户输入 y 二次确认。"""
     student_id = input_int("要删除的学生 id: ", 1)
     if student_id is None:
         return
@@ -127,7 +151,7 @@ def delete_student():
 
 # ---------- 输入校验工具 ----------
 def input_int(prompt, min_value=None, max_value=None):
-    """读整数，不合法返回 None。"""
+    """读取整数，非法（非数字或超范围）时打印提示并返回 None。"""
     raw = input(prompt).strip()
     try:
         value = int(raw)
@@ -144,10 +168,13 @@ def input_int(prompt, min_value=None, max_value=None):
 
 
 def input_float(prompt, min_value=None, max_value=None, allow_empty=False):
-    """读小数，不合法返回 None；allow_empty=True 时空输入也算 None（表示跳过）。"""
+    """读取小数，非法时返回 None；allow_empty=True 时空输入也返回 None（表示跳过）。"""
     raw = input(prompt).strip()
     if not raw:
-        return None if allow_empty else _float_error(prompt, min_value, max_value)
+        if not allow_empty:
+            print("不能为空")
+        return None
+
     try:
         value = float(raw)
     except ValueError:
@@ -162,13 +189,9 @@ def input_float(prompt, min_value=None, max_value=None, allow_empty=False):
     return value
 
 
-def _float_error(prompt, min_value, max_value):
-    print("不能为空")
-    return None
-
-
 # ---------- 主菜单 ----------
 def main():
+    """显示菜单并根据用户选择调用对应功能，直到用户选择 0 退出。"""
     menu = """
 ========== 学生管理系统 ==========
   1. 查看全部学生
@@ -201,7 +224,11 @@ def main():
         try:
             action()
         except pymysql.Error as e:
-            print(f"数据库操作失败：{e}")
+            print(f"[错误] {friendly_db_error(e)}")
+        except KeyboardInterrupt:
+            print("\n已中断，返回菜单")
+        except Exception as e:
+            print(f"[错误] 未知错误：{e}")
 
 
 if __name__ == "__main__":

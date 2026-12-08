@@ -188,4 +188,13 @@ FROM Users
 WHERE mail REGEXP '^[A-Za-z][A-Za-z0-9_.-]*@leetcode\\.com$';
 
 
+-- LeetCode 1527. 患某种疾病的患者（2026-12-08）
+-- 考点：conditions 是空格分隔的编码，必须匹配“完整的 DIABETES1”这个词
+--   (^| )DIABETES1( |$)  → 前面是开头或空格，后面是空格或结尾
+--   不能只写 LIKE '%DIABETES1%'，否则 DIABETES10 也会被查出来
+SELECT patient_id, patient_name, conditions
+FROM Patients
+WHERE conditions REGEXP '(^| )DIABETES1( |$)';
+
+
 

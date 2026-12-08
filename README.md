@@ -114,6 +114,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 1173 | 即时食物配送 I | IF 计数 + ROUND |
 | 1729 | 求关注者的数量 | GROUP BY + COUNT |
 | 1517 | 查找拥有有效邮箱的用户 | REGEXP |
+| 1527 | 患某种疾病的患者 | REGEXP 词边界 |
 
 ## 学到的东西
 
