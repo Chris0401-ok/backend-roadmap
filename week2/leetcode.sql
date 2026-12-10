@@ -197,4 +197,12 @@ FROM Patients
 WHERE conditions REGEXP '(^| )DIABETES1( |$)';
 
 
+-- LeetCode 1667. 修复表中的名字（2026-12-10）
+-- 考点：LEFT(name,1) 取首字母转大写 + SUBSTRING(name,2) 取剩余转小写 + CONCAT 拼接
+SELECT user_id,
+       CONCAT(UPPER(LEFT(name, 1)), LOWER(SUBSTRING(name, 2))) AS name
+FROM Users
+ORDER BY user_id;
+
+
 
