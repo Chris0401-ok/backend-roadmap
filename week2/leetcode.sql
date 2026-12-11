@@ -205,4 +205,15 @@ FROM Users
 ORDER BY user_id;
 
 
+-- LeetCode 1084. 销售分析 III（2026-12-11）
+-- 考点：要判断“整组”的日期范围，必须 GROUP BY 后用 MIN/MAX 聚合判断
+--       用 WHERE sale_date BETWEEN 会误把“Q1 卖过、Q2 也卖过”的产品算进来
+SELECT p.product_id, p.product_name
+FROM Product p
+JOIN Sales s ON p.product_id = s.product_id
+GROUP BY p.product_id, p.product_name
+HAVING MIN(s.sale_date) >= '2019-01-01'
+   AND MAX(s.sale_date) <= '2019-03-31';
+
+
 

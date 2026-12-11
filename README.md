@@ -65,6 +65,21 @@ week4/
 
 项目详细说明见 [week4/README.md](week4/README.md)。
 
+## Week 5 产出
+
+```
+week5/
+└── schema.sql           # 5 表设计（classes/students/teachers/courses/scores）+ 测试数据 + 验证查询
+```
+
+表关系：
+
+```
+classes 1 ──< students
+teachers 1 ──< courses
+students >──< courses   通过 scores 中间表（含唯一约束 uk_student_course）
+```
+
 运行方式：
 
 ```powershell
@@ -116,6 +131,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 1517 | 查找拥有有效邮箱的用户 | REGEXP |
 | 1527 | 患某种疾病的患者 | REGEXP 词边界 |
 | 1667 | 修复表中的名字 | 字符串函数拼接 |
+| 1084 | 销售分析 III | GROUP BY + MIN/MAX |
 
 ## 学到的东西
 

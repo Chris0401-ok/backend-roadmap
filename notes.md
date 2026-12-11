@@ -168,6 +168,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 1517 查找拥有有效邮箱的用户（REGEXP）
 - [x] 1527 患某种疾病的患者（REGEXP 词边界）
 - [x] 1667 修复表中的名字（字符串函数）
+- [x] 1084 销售分析 III（GROUP BY + MIN/MAX）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -964,3 +965,53 @@ __main__            插入 → 修改 → 删除，结束时数据回到 5 条
   （学生 / 课程 / 成绩 / 教师 / 班级）
 - 建表 + 造测试数据 → `week5/schema.sql`
 - LeetCode 1084（销售分析 III）
+
+
+## 2026-12-11（周五）· Week 5 第 1 天
+
+### 今天完成
+- `week5/schema.sql`：5 表设计 + 建表 + 测试数据 + 4 条验证查询
+  - `classes` 班级（id, name, grade）
+  - `students` 学生（id, name, gender, class_id）
+  - `teachers` 教师（id, name, subject）
+  - `courses` 课程（id, name, credit, teacher_id）
+  - `scores` 成绩（id, student_id, course_id, score, exam_date），中间表
+  - 4 个外键 + 1 个唯一约束 `uk_student_course`
+  - 测试数据：2 班级 / 4 学生 / 3 教师 / 3 课程 / 12 成绩
+- 4 条验证查询：
+  1. 各表行数（2/4/3/3/12）
+  2. 学生 → 班级（2 表 JOIN）
+  3. 课程 → 教师（2 表 JOIN）
+  4. **5 表全连**（学生+班级+课程+教师+成绩，12 行）
+- `week2/leetcode.sql`：追加 1084
+
+### 今天学了
+- **建表顺序 = 依赖顺序**：先建父表（classes/teachers/students/courses），
+  最后建子表（scores），否则外键报 1215
+- **删表顺序相反**：先删子表，再删父表，否则报 1451
+- **脚本必须能重复执行**：开头加 `DROP TABLE IF EXISTS`，
+  否则第二次跑 `CREATE TABLE` 报 1050，后面的 INSERT 全部中断
+  （今天 scores 插不进去就是这个原因）
+- **中间表设计**：`scores` 把学生和课程的**多对多**拆成两个一对多，
+  并用 `UNIQUE (student_id, course_id)` 保证"一个学生一门课只有一条成绩"
+- **实体 vs 属性**：教师名不能存进 `courses`（否则改名要改 N 行），
+  要单独建 `teachers` 存 `teacher_id`
+- **5 表 JOIN 的写法**：从中间表 `scores` 出发，分别向两边接，
+  这样 4 条 JOIN 一次连完
+- **`GROUP BY` + `MIN/MAX` 判断整组范围**：要判断"所有销售都在 Q1"，
+  必须分组后用 `MIN >= 起` 且 `MAX <= 止`，不能用 `WHERE BETWEEN`
+
+### 踩的坑
+- **文件存错目录**：存成了 `week3/day26.sql`，应该是 `week5/schema.sql`
+- **脚本没有 `DROP TABLE`**：重复执行时 `CREATE` 报 1050，
+  SQLyog 中断后续语句，导致 `scores` 一条没插进去
+- **注释里粘进了乱码**：`-- 教师`classes``classes``，不影响执行但要清理
+- 手敲 SQL 时要防**中文全角逗号/括号**，会报 1064
+
+### 明天（2026-12-12 周六）
+- Week 5 第 2 天：写 10 条多表查询
+  - 每个学生的总分/平均分/排名
+  - 每门课的班级平均分、最高分、最低分
+  - 哪个学生缺考（没有成绩记录的课程）
+- 存 `week5/queries.sql`
+- LeetCode 1141（用户活跃分钟数）
