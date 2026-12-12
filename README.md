@@ -69,7 +69,8 @@ week4/
 
 ```
 week5/
-└── schema.sql           # 5 表设计（classes/students/teachers/courses/scores）+ 测试数据 + 验证查询
+├── schema.sql           # 5 表设计（classes/students/teachers/courses/scores）+ 测试数据 + 验证查询
+└── queries.sql          # 10 条多表查询（聚合 / 排名 / 缺考 / 两级分组 / 5 表全连）
 ```
 
 表关系：
@@ -132,6 +133,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 1527 | 患某种疾病的患者 | REGEXP 词边界 |
 | 1667 | 修复表中的名字 | 字符串函数拼接 |
 | 1084 | 销售分析 III | GROUP BY + MIN/MAX |
+| 1141 | 查询近 30 天活跃用户数 | COUNT DISTINCT + 日期区间 |
 
 ## 学到的东西
 

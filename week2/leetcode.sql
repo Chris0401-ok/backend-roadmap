@@ -216,4 +216,14 @@ HAVING MIN(s.sale_date) >= '2019-01-01'
    AND MAX(s.sale_date) <= '2019-03-31';
 
 
+-- LeetCode 1141. 查询近 30 天活跃用户数（2026-12-12）
+-- 考点：COUNT(DISTINCT user_id) 去重；日期区间是 (截止日-30, 截止日]，左开右闭
+SELECT activity_date AS day,
+       COUNT(DISTINCT user_id) AS active_users
+FROM Activity
+WHERE activity_date > '2019-06-27'
+  AND activity_date <= '2019-07-27'
+GROUP BY activity_date;
+
+
 
