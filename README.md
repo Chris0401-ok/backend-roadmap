@@ -73,6 +73,8 @@ week5/
 └── queries.sql          # 10 条多表查询（聚合 / 排名 / 缺考 / 两级分组 / 5 表全连）
 ```
 
+另：`report.py` 用 pymysql 跑班级成绩单（5 表 JOIN + 行转列 + 排名）。
+
 表关系：
 
 ```
@@ -134,6 +136,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 1667 | 修复表中的名字 | 字符串函数拼接 |
 | 1084 | 销售分析 III | GROUP BY + MIN/MAX |
 | 1141 | 查询近 30 天活跃用户数 | COUNT DISTINCT + 日期区间 |
+| 1174 | 即时食物配送 II | 元组 IN + 首单 |
 
 ## 学到的东西
 
