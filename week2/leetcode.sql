@@ -242,4 +242,15 @@ WHERE (customer_id, order_date) IN (
 );
 
 
+-- LeetCode 1211. 查询结果的质量和占比（2026-12-15）
+-- 考点：quality 是 AVG(rating/position) —— 逐行相除再求平均，
+--       不等于 AVG(rating)/AVG(position)；poor 是条件计数求百分比
+SELECT query_name,
+       ROUND(AVG(rating / position), 2) AS quality,
+       ROUND(SUM(IF(rating < 3, 1, 0)) / COUNT(*) * 100, 2) AS poor_query_percentage
+FROM Queries
+WHERE query_name IS NOT NULL
+GROUP BY query_name;
+
+
 

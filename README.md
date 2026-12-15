@@ -70,10 +70,10 @@ week4/
 ```
 week5/
 ├── schema.sql           # 5 表设计（classes/students/teachers/courses/scores）+ 测试数据 + 验证查询
-└── queries.sql          # 10 条多表查询（聚合 / 排名 / 缺考 / 两级分组 / 5 表全连）
+├── queries.sql          # 10 条多表查询（聚合 / 排名 / 缺考 / 两级分组 / 5 表全连）
+├── report.py            # pymysql 班级成绩单（5 表 JOIN + 行转列 + 排名）
+└── test.sql             # Week 5 结业测试：闭卷 10 条（9 对）
 ```
-
-另：`report.py` 用 pymysql 跑班级成绩单（5 表 JOIN + 行转列 + 排名）。
 
 表关系：
 
@@ -137,6 +137,7 @@ users 1 ──< orders 1 ──< order_items >── products >── categories
 | 1084 | 销售分析 III | GROUP BY + MIN/MAX |
 | 1141 | 查询近 30 天活跃用户数 | COUNT DISTINCT + 日期区间 |
 | 1174 | 即时食物配送 II | 元组 IN + 首单 |
+| 1211 | 查询结果的质量和占比 | 比值的平均 + 条件计数 |
 
 ## 学到的东西
 
