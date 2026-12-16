@@ -172,6 +172,7 @@ SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 - [x] 1141 查询近 30 天活跃用户数（COUNT DISTINCT + 日期区间）
 - [x] 1174 即时食物配送 II（元组 IN + 首单）
 - [x] 1211 查询结果的质量和占比（比值的平均 + 条件计数）
+- [x] 1251 平均售价（加权平均）
 - 176、177、178、180 是中等/窗口函数，等 Week 3 学完再回来做
 
 
@@ -1188,3 +1189,37 @@ __main__            插入 → 修改 → 删除，结束时数据回到 5 条
   - 更新 `week5/README.md`（或根 README 的 Week 5 部分）
   - 整理目录，检查 `.gitignore`
 - LeetCode 1251（平均售价）
+
+
+## 2026-12-16（周三）· Week 5 收尾
+
+### 今天完成
+- `week5/test.sql`：第 3 题补两种严格写法
+  - A 子查询 + 元组匹配 `(class_id, score) IN (SELECT class_id, MAX(score) ...)`
+  - B 窗口函数 `ROW_NUMBER() OVER (PARTITION BY c.id ORDER BY score DESC)` 取 `rn = 1`
+- `week5/README.md`：5 表说明、关系图、约束、4 个文件说明、运行步骤、亮点
+- `week2/leetcode.sql`：追加 1251
+
+### 今天学了
+- **`SELECT` 非聚合列不在 `GROUP BY` 里 = 取巧**：
+  MySQL 默认模式能跑，但会给"任意一行"的值，
+  结果碰巧对不代表逻辑对；开启 `ONLY_FULL_GROUP_BY` 直接报错
+- **取每组最大值对应的整行，两种标准写法**：
+  1. 子查询算 `MAX`，再用元组匹配回查（并列都能返回）
+  2. 窗口函数 `ROW_NUMBER()` 分组编号取 1（并列要用 `RANK()`）
+- **加权平均 ≠ 价格平均**：
+  平均售价 = `SUM(units × price) / SUM(units)`，
+  用 `AVG(price)` 会算成"单价平均"，差额可能很大
+- **日期区间条件放 `ON` 还是 `WHERE`**：
+  内连接时两者等价；外连接时必须放 `ON`
+
+### 踩的坑
+- 第 3 题原来"能跑出正确结果"，但写法不严谨——**这次是运气，不是能力**
+- `AVG(price)` 这类"看起来对"的写法，需要拿具体数字验证才暴露
+
+### 明天（2026-12-17 周四）
+- **第一阶段收官**：
+  - 整体自测：Week 1–5 关键 SQL 各写 1 条（5 条）
+  - 盘点产出：文件清单、README、GitHub 提交记录
+  - 写阶段性总结（做了什么、会了什么、还缺什么）
+- LeetCode 1341（电影评分）

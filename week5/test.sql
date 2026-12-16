@@ -12,11 +12,39 @@ JOIN scores sc ON co.id = sc.course_id
 GROUP BY co.id, co.name;
 
 -- 每个班级的最高分：班级名、学生名、分数；
+-- 注意：下面这条能跑，但 s.name 不在 GROUP BY 里，MySQL 会给任意学生名，属于取巧写法
 SELECT c.name AS 班级, s.name AS 学生, MAX(sc.score) AS 最高分
 FROM classes c
 JOIN students s ON c.id = s.class_id
 JOIN scores sc ON s.id = sc.student_id
 GROUP BY c.id, c.name;
+
+-- 第 3 题严格写法 A：子查询 + 元组匹配（并列最高都会返回）
+SELECT c.name AS 班级, s.name AS 学生, sc.score AS 最高分
+FROM scores sc
+JOIN students s ON sc.student_id = s.id
+JOIN classes c  ON s.class_id = c.id
+WHERE (s.class_id, sc.score) IN (
+    SELECT s2.class_id, MAX(sc2.score)
+    FROM scores sc2
+    JOIN students s2 ON sc2.student_id = s2.id
+    GROUP BY s2.class_id
+)
+ORDER BY c.id;
+
+-- 第 3 题严格写法 B：窗口函数分组编号取 rn = 1（MySQL 8+）
+SELECT 班级, 学生, 最高分
+FROM (
+    SELECT c.name AS 班级,
+           s.name AS 学生,
+           sc.score AS 最高分,
+           ROW_NUMBER() OVER (PARTITION BY c.id ORDER BY sc.score DESC) AS rn
+    FROM scores sc
+    JOIN students s ON sc.student_id = s.id
+    JOIN classes c  ON s.class_id = c.id
+) t
+WHERE rn = 1
+ORDER BY 班级;
 
 -- 每个学生的班级 + 姓名 + 均分（3 表）；
 SELECT s.name AS 学生, c.name AS 班级, ROUND(AVG(sc.score), 2) AS 均分

@@ -253,4 +253,16 @@ WHERE query_name IS NOT NULL
 GROUP BY query_name;
 
 
+-- LeetCode 1251. 平均售价（2026-12-16）
+-- 考点：加权平均 = SUM(units × price) / SUM(units)，不能用 AVG(price)
+--       日期区间条件写在 JOIN 的 ON 里；没卖过的商品用 IFNULL 补 0
+SELECT p.product_id,
+       ROUND(IFNULL(SUM(u.units * p.price) / SUM(u.units), 0), 2) AS average_price
+FROM Prices p
+JOIN UnitsSold u
+  ON p.product_id = u.product_id
+ AND u.purchase_date BETWEEN p.start_date AND p.end_date
+GROUP BY p.product_id;
+
+
 
